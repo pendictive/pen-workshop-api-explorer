@@ -399,7 +399,7 @@ function render() {
       `
       // Attach retry handler
       document.getElementById('retry-btn')
-        ?.addEventListener('click', loadInitialData)
+        ?.addEventListener('click', init)
       break
 
     case 'success':
@@ -800,7 +800,7 @@ function restoreSearchFocus() {
  * 4. Applies any URL-provided filters
  * 5. Renders the result
  */
-async function loadInitialData() {
+async function init() {
   // Cancel any in-flight request
   if (currentAbortController) {
     currentAbortController.abort()
@@ -842,4 +842,4 @@ async function loadInitialData() {
 readStateFromURL()
 
 // Step 2: Fetch data and render
-loadInitialData()
+init()
